@@ -1,0 +1,8 @@
+@use 'variables';
+@use 'mixins';
+@use 'modal';
+@use 'components';
+
+body {
+    background: variables.$color-bg;
+}

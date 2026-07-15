@@ -1,0 +1,257 @@
+@use 'variables' as v;
+@use 'mixins' as m;
+
+.app {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: v.$spacing-8 v.$spacing-4;
+    color: v.$color-text;
+}
+
+.app__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: v.$spacing-6;
+}
+
+.app__user {
+    color: v.$color-text-muted;
+    font-size: 0.9rem;
+}
+
+// Brand title — Tailwind's preflight resets h1's font-size/weight to
+// `inherit`, so this needs to be explicit or the title renders as plain
+// paragraph-sized text.
+.brand-title {
+    font-family: v.$font-sans;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: v.$color-primary;
+    line-height: 1.15;
+    margin: 0 0 v.$spacing-1;
+}
+
+.app__header .brand-title {
+    font-size: 1.75rem;
+}
+
+.login-form .brand-title {
+    font-size: 2.25rem;
+    margin-bottom: v.$spacing-2;
+}
+
+// Buttons
+
+.btn {
+    @include m.button-reset;
+
+    &--primary {
+        background: v.$color-primary;
+        color: #fff;
+
+        &:hover:not(:disabled) {
+            background: v.$color-primary-dark;
+        }
+    }
+
+    &--ghost {
+        background: transparent;
+        border-color: v.$color-border;
+        color: v.$color-text;
+
+        &:hover:not(:disabled) {
+            border-color: v.$color-text-muted;
+        }
+    }
+
+    &--small {
+        padding: v.$spacing-1 v.$spacing-2;
+        font-size: 0.85rem;
+    }
+
+    &--like {
+        background: v.$color-surface;
+        border-color: v.$color-border;
+        color: v.$color-text-muted;
+
+        &-active {
+            color: v.$color-primary;
+            border-color: v.$color-primary;
+        }
+    }
+}
+
+// Login form
+
+.login-form {
+    @include m.card;
+    max-width: 24rem;
+    margin: v.$spacing-8 auto;
+    text-align: center;
+
+    &__hint {
+        color: v.$color-text-muted;
+        font-size: 0.9rem;
+        margin-bottom: v.$spacing-4;
+    }
+
+    &__input {
+        width: 100%;
+        padding: v.$spacing-2;
+        border: 1px solid v.$color-border;
+        border-radius: v.$radius-sm;
+        margin-bottom: v.$spacing-3;
+    }
+
+    &__error {
+        color: v.$color-primary;
+        margin-top: v.$spacing-3;
+        font-size: 0.9rem;
+    }
+
+    &__toggle {
+        display: block;
+        width: 100%;
+        margin-top: v.$spacing-4;
+        background: none;
+        border: none;
+        color: v.$color-text-muted;
+        font-size: 0.85rem;
+        text-decoration: underline;
+        cursor: pointer;
+
+        &:hover {
+            color: v.$color-text;
+        }
+    }
+}
+
+// Badge display
+
+.badge-display {
+    @include m.card;
+    display: flex;
+    align-items: center;
+    gap: v.$spacing-4;
+    margin-bottom: v.$spacing-6;
+}
+
+.badge-display__points {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.badge-pill {
+    display: inline-block;
+    padding: v.$spacing-1 v.$spacing-3;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+
+    &--beginner-badge {
+        background: v.$badge-beginner;
+    }
+
+    &--top-fan-badge {
+        background: v.$badge-top-fan;
+    }
+
+    &--super-fan-badge {
+        background: v.$badge-super-fan;
+    }
+
+    &--none {
+        background: v.$badge-none;
+    }
+}
+
+.badge-display__next {
+    color: v.$color-text-muted;
+    font-size: 0.85rem;
+}
+
+// Comment list
+
+.comment-list__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: v.$spacing-4;
+}
+
+.comment-list__tabs {
+    display: flex;
+    gap: v.$spacing-2;
+    margin-bottom: v.$spacing-4;
+}
+
+.tab {
+    @include m.button-reset;
+    background: transparent;
+    border-color: v.$color-border;
+    color: v.$color-text-muted;
+
+    &--active {
+        background: v.$color-text;
+        border-color: v.$color-text;
+        color: #fff;
+    }
+}
+
+.comment-list__empty {
+    color: v.$color-text-muted;
+    font-size: 0.9rem;
+}
+
+.comment-list__items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-3;
+}
+
+.comment-item {
+    @include m.card;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: v.$spacing-4;
+}
+
+.comment-item__author {
+    font-weight: 600;
+    margin-bottom: v.$spacing-1;
+}
+
+.comment-item__actions {
+    display: flex;
+    flex-direction: column;
+    gap: v.$spacing-2;
+    align-items: flex-end;
+}
+
+// Comment form (inside modal)
+
+.comment-form__textarea {
+    width: 100%;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-sm;
+    padding: v.$spacing-2;
+    font: inherit;
+    resize: vertical;
+}
+
+.comment-form__error {
+    color: v.$color-primary;
+    font-size: 0.85rem;
+    margin-top: v.$spacing-2;
+}
+
+.comment-form__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: v.$spacing-2;
+    margin-top: v.$spacing-4;
+}

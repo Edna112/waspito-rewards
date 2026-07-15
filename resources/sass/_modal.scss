@@ -1,0 +1,40 @@
+@use 'variables' as v;
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+}
+
+.modal-panel {
+    position: relative;
+    background: v.$color-surface;
+    border-radius: v.$radius-lg;
+    padding: v.$spacing-6;
+    width: min(28rem, calc(100vw - #{v.$spacing-4} * 2));
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-close {
+    position: absolute;
+    top: v.$spacing-2;
+    right: v.$spacing-3;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: v.$color-text-muted;
+
+    &:hover {
+        color: v.$color-text;
+    }
+}
+
+.modal-title {
+    margin-bottom: v.$spacing-4;
+}
